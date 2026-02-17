@@ -1,0 +1,301 @@
+@charset "UTF-8";
+/*variables*/
+/*Mixin*/
+/*extend*/
+body main .products {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  cursor: pointer !important;
+  text-align: center;
+  transition: all 0.25s ease-in-out;
+  place-items: center;
+  align-items: center;
+  padding: 20px;
+  gap: 20px; /* Espacio entre productos */
+  justify-content: center;
+}
+
+header {
+  width: 100%;
+  padding: 20px 50px;
+  background-color: #333;
+  /*Flex box*/
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+header .header__menu {
+  position: relative;
+  width: 30px;
+  cursor: pointer;
+  display: inline-block;
+}
+header .header__menu img {
+  width: 100%;
+}
+header .cartbadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #df0a0a;
+  color: #ddd;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: bold;
+  display: block;
+}
+
+body {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgb(132, 127, 127);
+  font-family: "Lexend", Arial, Helvetica, sans-serif;
+}
+body .overlay {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 999;
+}
+body .overlay.active {
+  display: block;
+}
+body main .sidebar {
+  height: 100vh;
+  width: 300px;
+  position: fixed;
+  top: 0;
+  left: -300px;
+  background-color: #f4f4f4;
+  transition: 0.3s;
+  z-index: 1000;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+}
+body main .sidebar .sidebar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1 rem;
+  background-color: #333;
+  color: #ffffff;
+}
+body main .sidebar .sidebar__header img {
+  width: 10%;
+  cursor: pointer;
+}
+body main .sidebar .sidebar__content a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+}
+body main .sidebar .sidebar__content a:hover {
+  background-color: #ddd;
+}
+body main .sidebar.active {
+  left: 0;
+}
+body main .banner {
+  width: 100%;
+  padding: 40px 0;
+  text-align: center;
+  background-image: url("../img/banner.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #ffffff;
+  background-position: 60%;
+}
+body main .banner h2 {
+  width: 100%;
+  font-size: 30px;
+  margin: 10px;
+  width: 100%;
+  font-weight: 600;
+}
+body main .banner p {
+  width: 100%;
+  font-size: 25px;
+  margin: 0 auto;
+}
+body main .products {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  display: grid;
+}
+body main .products article img {
+  width: 200px;
+  margin-bottom: 15px;
+}
+body main .products article h3 {
+  font-weight: 500;
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+body main .products article p {
+  font-weight: 300;
+  font-size: 15px;
+}
+body main .products article p.red {
+  color: #df0a0a;
+  font-weight: 600;
+}
+body main .products article p.blue {
+  color: #0c14e3;
+}
+body main .products article button {
+  cursor: pointer !important;
+  width: 100%;
+  border: none;
+  color: #ffffff;
+  background-color: rgb(23, 4, 57);
+  padding: 14px 28px;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 5px;
+}
+body main .cart {
+  /* 1. Define una altura máxima */
+  max-height: 500px; /* O el tamaño que prefieras */
+  /* 2. Activa el scroll vertical solo si es necesario */
+  overflow-y: auto;
+  width: 500px;
+  background-color: #ffffff;
+  padding: 25px;
+  box-sizing: border-box;
+  position: fixed;
+  right: -500%;
+  top: 100px;
+  transition: all 0.25s ease;
+  overflow-y: auto;
+  max-width: 80vh;
+}
+body main .cart.show {
+  right: 0%;
+}
+body main .cart h2 {
+  width: 500px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 20px;
+  padding: 25px 0;
+  box-sizing: border-box;
+}
+body main .cart button {
+  width: 100%;
+  border: none;
+  color: #ffffff;
+  background-color: rgb(23, 4, 57);
+  padding: 14px 28px;
+  cursor: pointer;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 5px;
+}
+body main .cart button.toggle {
+  background-color: #eb1325;
+  color: rgb(12, 12, 12);
+}
+body main .cart .cart__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  border-bottom: 1px solid #333;
+  padding: 15px;
+}
+body main .cart .cart__item img {
+  width: 60px;
+}
+body main .cart .cart__item p:nth-child(3) {
+  font-weight: 500;
+}
+body main .cart .cart__item i {
+  width: 30px;
+  cursor: pointer;
+}
+body main .cart .cart__item i img {
+  width: 100%;
+}
+
+@media (max-width: 820px) {
+  header {
+    padding: 15px;
+  }
+  header i {
+    width: 30px;
+  }
+  header i img {
+    width: 40px;
+  }
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax 200px, 1fr);
+  }
+  .products article img {
+    width: 150px;
+  }
+  .cart {
+    width: 300px;
+    top: 80px;
+    /* 1. Define una altura máxima */
+    max-height: 200px; /* O el tamaño que prefieras */
+    /* 2. Activa el scroll vertical solo si es necesario */
+    overflow-y: auto;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    width: 100%;
+    margin: auto;
+  }
+  .banner {
+    padding: auto;
+  }
+  .banner h2 {
+    font-size: 18px;
+  }
+  .banner p {
+    font-size: 16px;
+  }
+  .products {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .products article img {
+    width: 100%;
+    max-width: 200px; /*Medida maxima */
+    margin-bottom: 10px;
+  }
+  .products article h3, .products article p {
+    padding: 0 10px;
+  }
+  .cart {
+    width: 100%;
+    box-shadow: none;
+    /* 1. Define una altura máxima */
+    max-height: 100px; /* O el tamaño que prefieras */
+    /* 2. Activa el scroll vertical solo si es necesario */
+    overflow-y: auto;
+  }
+  .cart h2 {
+    margin: auto;
+    text-align: center;
+  }
+  .cart div {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cart div img {
+    width: 100px;
+  }
+  .cart div p {
+    margin: 0;
+  }
+}/*# sourceMappingURL=styles.css.map */
